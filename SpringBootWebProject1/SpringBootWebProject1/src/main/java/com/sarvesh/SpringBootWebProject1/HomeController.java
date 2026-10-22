@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
@@ -88,4 +89,47 @@ public class HomeController {
 
         return mv;
     }
+
+    //Here we are accepting two variables, aid and aName and we are setting the values in alien object but what if
+    //alien class has 10 variables
+    //So to mitigate this issue we have a ModelAttribute
+//    @RequestMapping("addAlien")
+//    public ModelAndView addAlien(@RequestParam("aid") int aid, @RequestParam("aName") String aName, ModelAndView mv)
+//    {
+//        Alien alien = new Alien();
+//        alien.setAid(aid);
+//        alien.setaName(aName);
+//
+//        mv.addObject("alien", alien);
+//        mv.setViewName("result");
+//
+//        return mv;
+//    }
+
+//    Model Attribute
+//    @RequestMapping("addAlien")
+//    public String addAlien(@ModelAttribute("alien1") Alien alien)
+//    {
+//        return "result";
+//    }
+
+    //Actually ModelAttribute is optional
+    //It is responsible to add your data to alien object
+    //If we want to use different name than alien like alien1 means
+    //Here we are sending alien object, but in result.jsp we are receiving alien1 object
+    //In this case we need a ModelAttribute
+    @RequestMapping("addAlien")
+    public String addAlien(Alien alien)
+    {
+        return "result";
+    }
+
+
+    //We can also use ModelAttribute on methods
+    @ModelAttribute("course")
+    public String courseName()
+    {
+        return "Java";
+    }
+
 }

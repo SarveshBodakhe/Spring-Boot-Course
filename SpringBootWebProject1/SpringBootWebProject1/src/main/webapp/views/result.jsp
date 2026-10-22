@@ -2,7 +2,8 @@
 
 <html>
     <body>
-        <h2>Result is: <%= session.getAttribute("result") %></h2>
-        <h2>Result is: ${result}</h2>
+        <h2>${alien1}</h2>
+
+        <p>Welcome to the ${course} world!!!</p>
     </body>
 </html>
