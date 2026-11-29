@@ -3,12 +3,10 @@ package com.sarvesh.spring_boot_rest_job_app.controller;
 import com.sarvesh.spring_boot_rest_job_app.model.JobPost;
 import com.sarvesh.spring_boot_rest_job_app.service.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 //Whatever we return is a response body or JSON data, that's why we use @RestController
@@ -49,7 +47,7 @@ public class JobRestController {
     //But it is not sufficient, we need a @PathVaraible annotation.
     //It will check for the path and search for the variable in curly brackets like postId.
     //We can also provide a specific name to this variable in this annotation, if we have two diff variables like "jobPosts/{postId}/{postDesc}"
-    public JobPost getJobById(@PathVariable("postId") int postId)
+    public Optional<JobPost> getJobById(@PathVariable("postId") int postId)
     {
         return service.getJobById(postId);
     }
@@ -68,7 +66,7 @@ public class JobRestController {
 
     //4. PUT: Update a job post
     @PutMapping("jobPost")
-    public JobPost updateJob(@RequestBody JobPost jobPost) {
+    public Optional<JobPost> updateJob(@RequestBody JobPost jobPost) {
         service.updateJob(jobPost);
         return service.getJobById(jobPost.getPostId());
     }
@@ -78,5 +76,20 @@ public class JobRestController {
     public String deleteJob(@PathVariable("postId") int postId) {
         service.deleteJob(postId);
         return "Job Post Deleted Successfully.";
+    }
+
+    //6. Load
+    @GetMapping("load")
+    public String loadData()
+    {
+        service.load();
+
+        return "Success!!!";
+    }
+
+    //7. Search by Keyword
+    @GetMapping("jobPosts/keyword/{keyword}")
+    public List<JobPost> searchByKeyword(@PathVariable("keyword") String keyword){
+        return service.search(keyword);
     }
 }

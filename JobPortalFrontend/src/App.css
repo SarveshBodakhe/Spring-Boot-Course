@@ -635,3 +635,133 @@ textarea {
     font-size: 27px;
   }
 }
+
+
+/* =====================================
+   SEARCH BAR
+===================================== */
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  background: white;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: #3973dc;
+  box-shadow: 0 0 0 3px #3973dc18;
+}
+
+.search-icon {
+  color: #718096;
+  font-size: 23px;
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+}
+
+.search-input-wrapper input::placeholder {
+  color: #a0aaba;
+}
+
+/* =====================================
+   JOB ACTION BUTTONS
+===================================== */
+
+.job-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f6;
+}
+
+.job-actions .button {
+  flex: 1;
+}
+
+.delete-button {
+  color: #c53030;
+  background: #fff0f0;
+  border-color: #ffd5d5;
+}
+
+.delete-button:hover {
+  background: #ffe1e1;
+}
+
+/* =====================================
+   SUCCESS MESSAGE
+===================================== */
+
+.success-message {
+  margin: 15px 0 22px;
+  padding: 13px 15px;
+  border: 1px solid #b7e5c5;
+  border-radius: 8px;
+  color: #16834a;
+  background: #edfff2;
+  font-size: 13px;
+}
+
+/* =====================================
+   DISABLED FORM INPUT
+===================================== */
+
+.field input:disabled {
+  color: #718096;
+  background: #f1f4f8;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   RESPONSIVE SEARCH
+===================================== */
+
+@media (max-width: 650px) {
+
+  .search-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-input-wrapper {
+    flex: auto;
+    width: 100%;
+  }
+
+  .search-form .button {
+    width: 100%;
+  }
+
+  .job-actions {
+    flex-direction: column;
+  }
+
+  .job-actions .button {
+    width: 100%;
+  }
+
+}

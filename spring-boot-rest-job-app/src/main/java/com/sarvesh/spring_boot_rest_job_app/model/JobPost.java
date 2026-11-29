@@ -1,5 +1,7 @@
 package com.sarvesh.spring_boot_rest_job_app.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,11 +18,14 @@ import java.util.List;
 @AllArgsConstructor //Constructor with parameters
 
 @Component //To make it spring managed object or bean
+@Entity
 public class JobPost {
 
     //When we are sending the data from a form, and we want to display
     //this post details on a success page then this class is necessary
     //Basically this is a model class
+
+    @Id
     private int postId;
     private String postProfile;
     private String postDesc;

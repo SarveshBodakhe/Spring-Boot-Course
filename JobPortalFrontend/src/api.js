@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:8080/jobPosts";
+
+const API_URL = "http://localhost:8080";
 
 // Common response handler
 async function handleResponse(response) {
@@ -7,7 +8,7 @@ async function handleResponse(response) {
     const message = await response.text();
 
     throw new Error(
-      message || `Request failed with status ${response.status}`
+      message || `Request failed: ${response.status}`
     );
   }
 
@@ -15,31 +16,34 @@ async function handleResponse(response) {
     return null;
   }
 
-  return response.json();
+  const text = await response.text();
+
+  return text ? JSON.parse(text) : null;
 }
 
-// GET: Retrieve all jobs
+// 1. GET: Retrieve all jobs
 export async function getAllJobs() {
 
-  const response = await fetch(API_URL);
+  const response = await fetch(`${API_URL}/jobPosts`);
 
   return handleResponse(response);
 }
 
-// GET: Retrieve job by ID
+// 2. GET: Retrieve a particular job using ID
 export async function getJobById(postId) {
 
   const response = await fetch(
-    `${API_URL}/${encodeURIComponent(postId)}`
+    `${API_URL}/jobPost/${encodeURIComponent(postId)}`
   );
 
   return handleResponse(response);
 }
 
-// POST: Add a new job
+// 3. POST: Add a new job
 export async function createJob(job) {
 
-  const response = await fetch(API_URL, {
+  const response = await fetch(`${API_URL}/jobPost`, {
+
     method: "POST",
 
     headers: {
@@ -47,7 +51,49 @@ export async function createJob(job) {
     },
 
     body: JSON.stringify(job)
+
   });
+
+  return handleResponse(response);
+}
+
+// 4. PUT: Update an existing job
+export async function updateJob(job) {
+
+  const response = await fetch(`${API_URL}/jobPost`, {
+
+    method: "PUT",
+
+    headers: {
+      "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify(job)
+
+  });
+
+  return handleResponse(response);
+}
+
+// 5. DELETE: Delete a job using ID
+export async function deleteJob(postId) {
+
+  const response = await fetch(
+    `${API_URL}/jobPost/${encodeURIComponent(postId)}`,
+    {
+      method: "DELETE"
+    }
+  );
+
+  return handleResponse(response);
+}
+
+// 6. GET: Search jobs using keyword
+export async function searchJobs(keyword) {
+
+  const response = await fetch(
+    `${API_URL}/jobPosts/keyword/${encodeURIComponent(keyword)}`
+  );
 
   return handleResponse(response);
 }
